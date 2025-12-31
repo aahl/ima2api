@@ -1,0 +1,12 @@
+services:
+  ima2api:
+    container_name: ima2api
+    image: ghcr.nju.edu.cn/aahl/ima2api:main
+    ports:
+      - "8821:80"
+    environment:
+      #API_KEY: sk-your-dummy-key # The key for this API service
+      IMA_COOKIE: >-
+        IMA-UID=xxx; IMA-REFRESH-TOKEN=yyy
+      TZ: ${TZ:-Asia/Shanghai}
+    restart: unless-stopped
